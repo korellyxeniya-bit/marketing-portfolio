@@ -163,3 +163,82 @@ window.addEventListener('scroll', updateProgress, {
 window.addEventListener('resize', updateProgress);
 
 updateProgress();
+
+// Данные кейсов
+
+const caseData = [
+    {
+        title: "Открытие",
+        description: "Здесь будет описание открытия новых филиалов.",
+        images: []
+    },
+    {
+        title: "Коллаборации и UGC",
+        description: "Здесь будет описание сотрудничества с брендами и блогерами.",
+        images: []
+    },
+    {
+        title: "Благотворительность",
+        description: "Здесь будет описание благотворительных проектов.",
+        images: []
+    }
+];
+
+const caseModal = document.getElementById("caseModal");
+
+let previousOverflow = "";
+
+function openCase(index) {
+
+    const item = caseData[index];
+
+    document.getElementById("caseTitle")
+        .textContent = item.title;
+
+    document.getElementById("caseDescription")
+        .textContent = item.description;
+
+    const gallery = document.getElementById("caseGallery");
+
+    gallery.replaceChildren();
+
+    if (item.images.length === 0) {
+
+        gallery.innerHTML = `
+            <div class="case-placeholder"></div>
+            <div class="case-placeholder"></div>
+        `;
+
+    } else {
+
+        item.images.forEach(src => {
+            const img = document.createElement("img");
+            img.src = src;
+            img.alt = item.title;
+            gallery.appendChild(img);
+        });
+
+    }
+
+    previousOverflow = document.body.style.overflow;
+
+    caseModal.showModal();
+
+    document.body.style.overflow = "hidden";
+}
+
+function closeCase() {
+    caseModal.close();
+}
+
+caseModal.addEventListener("close", () => {
+    document.body.style.overflow = previousOverflow;
+});
+
+// Закрытие при нажатии за пределами окна
+
+caseModal.addEventListener("click", (event) => {
+    if (event.target === caseModal) {
+        closeCase();
+    }
+});
