@@ -82,29 +82,62 @@
 </section>
 
         <!-- Проекты -->
-      <section id="projects" class="section">
+   
+<section id="projects" class="section">
 
     <h2>Кейсы<span style="color:#ff571c">.</span></h2>
 
     <div class="cards">
 
-        <article class="card">
+        <button class="card case-card"
+                onclick="openCase(0)">
             <div class="project-image"></div>
             <span class="label">01</span>
             <h3>Открытие</h3>
-        </article>
+            <span class="case-arrow">↗</span>
+        </button>
 
-        <article class="card">
+        <button class="card case-card"
+                onclick="openCase(1)">
             <div class="project-image"></div>
             <span class="label">02</span>
             <h3>Коллаборации и UGC</h3>
-        </article>
+            <span class="case-arrow">↗</span>
+        </button>
 
-        <article class="card">
+        <button class="card case-card"
+                onclick="openCase(2)">
             <div class="project-image"></div>
             <span class="label">03</span>
             <h3>Благотворительность</h3>
-        </article>
+            <span class="case-arrow">↗</span>
+        </button>
+
+    </div>
+
+</section>
+
+<!-- Всплывающее окно кейса -->
+
+<dialog id="caseModal">
+
+    <div class="modal-content">
+
+        <button class="modal-close"
+                onclick="closeCase()"
+                aria-label="Закрыть">×</button>
+
+        <h2 id="caseTitle"></h2>
+
+        <div id="caseGallery" class="case-gallery"></div>
+
+        <h3>О проекте</h3>
+
+        <p id="caseDescription"></p>
+
+    </div>
+
+</dialog>
 
     </div>
 
