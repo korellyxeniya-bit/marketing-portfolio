@@ -166,23 +166,25 @@ updateProgress();
 
 // Данные кейсов
 
+
 const caseData = [
     {
-        title: "Открытие",
-        description: "Здесь будет описание открытия новых филиалов.",
+        title: "Масштаб и организация",
+        description: "Запуск филиалов с нуля",
         images: []
     },
     {
-        title: "Коллаборации и UGC",
-        description: "Здесь будет описание сотрудничества с брендами и блогерами.",
+        title: "Имидж и лояльность",
+        description: "Ивенты, PR и коллаборации с брендами",
         images: []
     },
     {
-        title: "Благотворительность",
-        description: "Здесь будет описание благотворительных проектов.",
+        title: "Digital-маркетинг",
+        description: "Соцсети, продакшн и трафик",
         images: []
     }
 ];
+
 
 const caseModal = document.getElementById("caseModal");
 
