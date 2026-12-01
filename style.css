@@ -853,3 +853,24 @@ body {
         height: 230px;
     }
 }
+.case-card h3 {
+    font-size: 24px;
+    margin-bottom: 8px;
+    line-height: 1.2;
+}
+
+.case-card .case-subtitle {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #999999;
+    padding: 0 15px 20px;
+}
+
+.case-card {
+    padding-bottom: 55px !important;
+}
+
+.case-card .case-arrow {
+    bottom: 15px;
+    right: 15px;
+}
