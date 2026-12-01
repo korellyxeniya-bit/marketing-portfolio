@@ -874,3 +874,128 @@ body {
     bottom: 15px;
     right: 15px;
 }
+
+/* ==========================
+   УСЛУГИ
+   ========================== */
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 40px;
+}
+
+#services .service-card {
+    grid-column: span 2;
+    min-height: 280px;
+    padding: 30px;
+    padding-top: 50px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+
+    background: linear-gradient(
+        145deg,
+        #202020,
+        #121212
+    );
+
+    border: 1px solid #292929;
+
+    box-shadow:
+        0 15px 35px rgba(0,0,0,0.3),
+        inset 0 1px 0 rgba(255,255,255,0.04);
+}
+
+/* Центрируем нижние карточки */
+
+#services .service-card:nth-child(4) {
+    grid-column: 2 / span 2;
+}
+
+#services .service-card:nth-child(5) {
+    grid-column: 4 / span 2;
+}
+
+/* Нумерация */
+
+.service-number {
+    color: #ff571c;
+    font-size: 40px;
+    font-weight: 800;
+    letter-spacing: -2px;
+
+    text-shadow:
+        0 0 25px rgba(255,87,28,0.25);
+}
+
+/* Названия услуг */
+
+#services .service-card h3 {
+    font-size: 24px;
+    line-height: 1.2;
+    margin: 20px 0 12px;
+}
+
+/* Описания */
+
+#services .service-card p {
+    font-size: 15px;
+    color: #999999;
+    line-height: 1.6;
+}
+
+/* Свечение при наведении */
+
+#services .service-card:hover {
+    border-color: rgba(255,87,28,0.4);
+
+    box-shadow:
+        0 20px 50px rgba(0,0,0,0.5),
+        0 0 35px rgba(255,87,28,0.12);
+}
+
+/* Мобильная версия */
+
+@media (max-width: 768px) {
+
+    .services-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    #services .service-card,
+    #services .service-card:nth-child(4) {
+        grid-column: span 2;
+        padding: 18px;
+        padding-top: 40px;
+        min-height: 270px;
+    }
+
+    #services .service-card:nth-child(5) {
+        grid-column: 2 / span 2;
+    }
+
+    #services .service-card::before {
+        top: 20px;
+        left: 18px;
+        right: 18px;
+    }
+
+    .service-number {
+        font-size: 30px;
+    }
+
+    #services .service-card h3 {
+        font-size: 16px;
+        overflow-wrap: anywhere;
+    }
+
+    #services .service-card p {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+}
